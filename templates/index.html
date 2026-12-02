@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Analytics | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>Book<span class="brand-light">lytics</span></span>
+        </div>
+
+        <p class="menu-heading">MENU</p>
+
+        <nav>
+            <a href="/" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#books-section" class="nav-link">
+                <span>▤</span> Books Data
+            </a>
+
+            <a href="#analytics-section" class="nav-link">
+                <span>◷</span> Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">A</div>
+            <div>
+                <strong>Analytics App</strong>
+                <small>Data Explorer</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome to your book analytics workspace.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button class="refresh-btn" onclick="loadDashboard()">
+                    ↻ Refresh Data
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- KPI CARDS -->
+        <section class="stats-grid">
+
+            <div class="stat-card purple-card">
+                <div class="stat-top">
+                    <span>Total Books</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h2 id="totalBooks">Loading...</h2>
+                <small>Books collected</small>
+            </div>
+
+
+            <div class="stat-card teal-card">
+                <div class="stat-top">
+                    <span>Average Price</span>
+                    <span class="stat-icon">£</span>
+                </div>
+                <h2 id="averagePrice">Loading...</h2>
+                <small>Average book price</small>
+            </div>
+
+
+            <div class="stat-card orange-card">
+                <div class="stat-top">
+                    <span>Highest Price</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <h2 id="highestPrice">Loading...</h2>
+                <small>Maximum book price</small>
+            </div>
+
+
+            <div class="stat-card pink-card">
+                <div class="stat-top">
+                    <span>In Stock</span>
+                    <span class="stat-icon">✓</span>
+                </div>
+                <h2 id="inStock">Loading...</h2>
+                <small>Available books</small>
+            </div>
+
+        </section>
+
+
+        <!-- CHARTS -->
+        <section class="charts-grid" id="analytics-section">
+
+            <div class="panel price-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Price Analysis</h3>
+                        <p>Top 10 expensive books</p>
+                    </div>
+                    <span class="chart-label">BAR CHART</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <div class="panel rating-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Rating Distribution</h3>
+                        <p>Books by customer rating</p>
+                    </div>
+                    <span class="chart-label">OVERVIEW</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="ratingChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOOKS TABLE -->
+        <section class="panel table-panel" id="books-section">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Books Collection</h3>
+                    <p>Explore your scraped book records</p>
+                </div>
+
+                <span class="live-badge">● Live Data</span>
+            </div>
+
+<!-- SEARCH AND FILTER CONTROLS -->
+
+<div class="filter-controls">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search books by title..."
+    >
+
+    <select id="ratingFilter">
+        <option value="all">All Ratings</option>
+        <option value="Five">5 Stars</option>
+        <option value="Four">4 Stars</option>
+        <option value="Three">3 Stars</option>
+        <option value="Two">2 Stars</option>
+        <option value="One">1 Star</option>
+    </select>
+
+    <select id="sortPrice">
+        <option value="default">Sort by Price</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+    </select>
+
+</div>
+
+<p id="resultCount" class="result-count"></p>
+
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>BOOK TITLE</th>
+                            <th>PRICE</th>
+                            <th>RATING</th>
+                            <th>AVAILABILITY</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="booksTable">
+
+                        <tr>
+                            <td colspan="4">Loading data...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Booklytics Analytics Dashboard · Built with Python & Flask
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
