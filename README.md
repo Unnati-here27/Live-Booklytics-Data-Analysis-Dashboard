@@ -84,12 +84,6 @@ python app.py
 
 7. Open the dashboard
 
-Visit:
-
-
-http://127.0.0.1:5000/
-
-
 📈 Dashboard Insights
 
 The dashboard displays:
